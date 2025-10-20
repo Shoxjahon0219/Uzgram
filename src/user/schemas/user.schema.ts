@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { HydratedDocument } from "mongoose";
+import mongoose, { HydratedDocument } from "mongoose";
+import { GroupUser } from "../../group-users/schemas/group-user.schema";
 
 export type UserDocument = HydratedDocument<User>;
 
@@ -34,6 +35,16 @@ export class User {
 
   @Prop()
   refresh_token: string;
+
+  @Prop({
+      type: [
+        {
+          type: mongoose.Schema.ObjectId,
+          ref: "GroupUser",
+        },
+      ],
+    })
+    group_users: GroupUser[];
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
