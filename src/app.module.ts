@@ -13,6 +13,8 @@ import { EventguestsModule } from "./eventguests/eventguests.module";
 import { InvitationModule } from "./invitation/invitation.module";
 import { GroupModule } from "./group/group.module";
 import { GroupUserModule } from "./group-users/group-users.module";
+import { RelationModule } from "./relation/relation.module";
+import { ChatModule } from "./chat/chat.module";
 
 @Module({
   imports: [
@@ -29,6 +31,8 @@ import { GroupUserModule } from "./group-users/group-users.module";
     GroupUserModule,
     ChenelModule,
     ChenelUserModule,
+    RelationModule,
+    ChatModule
   ],
   controllers: [],
   providers: [],

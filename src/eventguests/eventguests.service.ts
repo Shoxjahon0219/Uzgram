@@ -24,19 +24,21 @@ export class EventguestsService {
     private readonly userModel: Model<User>
   ) {}
 
-  // private validateObjectId(id: string, field: string) {
-  //   if (!Types.ObjectId.isValid(id)) {
-  //     throw new BadRequestException(`${field} noto'g'ri ObjectId`);
-  //   }
-  // }
+  private validateObjectId(id: string, field: string) {
+    if (!Types.ObjectId.isValid(id)) {
+      throw new BadRequestException(`${field} noto'g'ri ObjectId`);
+    }
+  }
 
   async create(createEventguestDto: CreateEventguestDto) {
-    const { userId, eventId } = createEventguestDto;
+    const { ownerId, eventId } = createEventguestDto;
 
-    // this.validateObjectId(String(userId), "userId");
-    // this.validateObjectId(String(eventId), "eventId");
+    this.validateObjectId(String(ownerId), "ownerId");
+    this.validateObjectId(String(eventId), "eventId");
 
-    const user = await this.userModel.findById(userId);
+    const user = await this.userModel.findById(ownerId);
+    console.log(user);
+    
     if (!user) {
       throw new NotFoundException("Bunday user topilmadi");
     }
@@ -47,7 +49,7 @@ export class EventguestsService {
     }
 
     const alreadyExists = await this.eventguestModel.findOne({
-      userId,
+      ownerId,
       eventId,
     });
     if (alreadyExists) {
@@ -65,7 +67,7 @@ export class EventguestsService {
   }
 
   async findOne(id: string) {
-    // this.validateObjectId(id, "id");
+    this.validateObjectId(id, "id");
     const guest = await this.eventguestModel.findById(id);
 
     if (!guest) {
@@ -76,7 +78,7 @@ export class EventguestsService {
   }
 
   async update(id: string, updateEventguestDto: UpdateEventguestDto) {
-    // this.validateObjectId(id, "id");
+    this.validateObjectId(id, "id");
 
     const updatedGuest = await this.eventguestModel.findByIdAndUpdate(
       id,
@@ -92,7 +94,7 @@ export class EventguestsService {
   }
 
   async remove(id: string) {
-    // this.validateObjectId(id, "id");
+    this.validateObjectId(id, "id");
 
     const deletedGuest = await this.eventguestModel.findByIdAndDelete(id);
 

@@ -1,6 +1,8 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import mongoose, { HydratedDocument } from "mongoose";
 import { GroupUser } from "../../group-users/schemas/group-user.schema";
+import { Relation } from "../../relation/schemas/relation.schema";
+import { Chat } from "../../chat/schemas/chat.schema";
 
 export type UserDocument = HydratedDocument<User>;
 
@@ -30,21 +32,41 @@ export class User {
   @Prop()
   age: number;
 
-  @Prop({default:false})
+  @Prop({ default: false })
   protection_2nd: boolean;
 
   @Prop()
   refresh_token: string;
 
   @Prop({
-      type: [
-        {
-          type: mongoose.Schema.ObjectId,
-          ref: "GroupUser",
-        },
-      ],
-    })
-    group_users: GroupUser[];
+    type: [
+      {
+        type: mongoose.Schema.ObjectId,
+        ref: "GroupUser",
+      },
+    ],
+  })
+  group_users: GroupUser[];
+
+  @Prop({
+    type: [
+      {
+        type: mongoose.Schema.ObjectId,
+        ref: "Relation",
+      },
+    ],
+  })
+  relations: Relation[];
+
+  @Prop({
+    type: [
+      {
+        type: mongoose.Schema.ObjectId,
+        ref: "Chat",
+      },
+    ],
+  })
+  chats: Chat[];
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
